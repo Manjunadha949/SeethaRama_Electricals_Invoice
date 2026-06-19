@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Invoice Generator</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="main-container">
+
+  <h1>GST Invoice Generator</h1>
+
+  <!-- COMPANY DETAILS -->
+  <div class="section">
+    <h2>Company Details</h2>
+    <div class="grid">
+      <div class="field-group">
+        <label>Company Name</label>
+        <input id="companyName" value="SEETHA RAMA ELECTRICALS">
+      </div>
+      <div class="field-group">
+        <label>Phone</label>
+        <input id="companyPhone" value="9347622694">
+      </div>
+      <div class="field-group">
+        <label>GST Number</label>
+        <input id="companyGST" value="36CWSPK2207B1ZQ" placeholder="GST Number">
+      </div>
+    </div>
+    <div class="field-group">
+      <label>Address</label>
+      <textarea id="companyAddress" rows="2">Cherla, Bhadradri Kothagudem, Telangana - 507133</textarea>
+    </div>
+  </div>
+
+  <!-- CUSTOMER DETAILS -->
+  <div class="section">
+    <h2>Customer Details</h2>
+    <div class="grid">
+      <div class="field-group">
+        <label>Customer Name</label>
+        <input id="customerName" placeholder="Customer Name">
+      </div>
+      <div class="field-group">
+        <label>Phone</label>
+        <input id="customerPhone" placeholder="Phone Number">
+      </div>
+      <div class="field-group">
+        <label>Invoice Number</label>
+        <input id="invoiceNumber" placeholder="Invoice Number">
+      </div>
+      <div class="field-group">
+        <label>Invoice Date</label>
+        <input type="date" id="invoiceDate">
+      </div>
+    </div>
+    <div class="field-group">
+      <label>Customer Address</label>
+      <textarea id="customerAddress" rows="2" placeholder="Customer Address"></textarea>
+    </div>
+  </div>
+
+  <!-- PRODUCT ENTRY -->
+  <div class="section">
+    <h2>Products</h2>
+
+    <!-- Desktop table -->
+    <div class="table-wrapper">
+      <table id="entryTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Unit</th>
+            <th>Rate (₹)</th>
+            <th>Disc %</th>
+            <th>Disc Amt</th>
+            <th>CGST %</th>
+            <th>SGST %</th>
+            <th>Tax Amt</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="productBody"></tbody>
+      </table>
+    </div>
+
+    <button class="add-btn" onclick="addProductRow()">+ Add Product</button>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button onclick="generateInvoice()">Generate Invoice</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+    <button onclick="window.print()">Print Invoice</button>
+  </div>
+
+</div>
+
+<!-- GENERATED INVOICE (hidden, used for PDF/print) -->
+<div id="invoiceContainer">
+  <div id="invoicePages"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

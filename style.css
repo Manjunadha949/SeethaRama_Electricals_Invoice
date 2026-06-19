@@ -1,0 +1,423 @@
+/* ===========================
+   RESET & BASE
+=========================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f0f4f8;
+  padding: 16px;
+}
+
+/* ===========================
+   MAIN CONTAINER (INPUT UI)
+=========================== */
+.main-container {
+  max-width: 960px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  color: #1e3a8a;
+}
+
+.section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.section h2 {
+  margin-bottom: 14px;
+  color: #1e3a8a;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* Field labels + inputs */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #f8fafc;
+  color: #1e293b;
+  transition: border-color .2s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  background: #fff;
+}
+
+textarea { resize: vertical; }
+
+/* ===========================
+   PRODUCT TABLE (DESKTOP)
+=========================== */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 10px;
+}
+
+#entryTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+#entryTable th {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 9px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#entryTable td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 6px;
+  text-align: center;
+}
+
+#entryTable td input {
+  padding: 6px 8px;
+  font-size: 13px;
+  min-width: 60px;
+}
+
+/* ===========================
+   MOBILE CARD ROWS
+=========================== */
+.product-card {
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.product-card .card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.product-card .card-grid .full {
+  grid-column: 1 / -1;
+}
+
+.product-card .card-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.product-card .delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.add-btn {
+  margin-top: 4px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  background: #1e3a8a;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: background .2s;
+}
+
+button:hover { background: #163172; }
+
+.actions {
+  text-align: center;
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.actions button { margin-right: 0; }
+
+/* ===========================
+   INVOICE PAGE (PDF / PRINT)
+   Fixed A4 layout — never changes
+=========================== */
+#invoiceContainer {
+  display: none;
+}
+
+.invoice-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  margin: auto auto 20px;
+  padding: 12mm 15mm;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  page-break-after: always;
+}
+
+.invoice-page:last-child {
+  page-break-after: auto;
+}
+
+/* WATERMARK */
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 42px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  color: rgba(0, 0, 100, 0.04);
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* HEADER */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.invoice-header h2 {
+  color: #0f172a;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.invoice-header p {
+  font-size: 11px;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.invoice-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e3a8a;
+  white-space: nowrap;
+}
+
+/* CUSTOMER */
+.customer-section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* TABLE */
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+}
+
+.invoice-table th {
+  background: #dbeafe;
+  border: 1px solid #000;
+  padding: 5px 4px;
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.invoice-table td {
+  border: 1px solid #000;
+  padding: 5px 4px;
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.invoice-table td:nth-child(2) {
+  text-align: left;
+}
+
+.summary-row td {
+  font-weight: bold;
+  background: #f8fafc;
+}
+
+.grand-total td {
+  background: #1e3a8a;
+  color: white;
+  font-weight: bold;
+}
+
+/* AMOUNT IN WORDS */
+.amount-words {
+  margin-top: 14px;
+  padding: 8px 10px;
+  border: 1px solid #000;
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+}
+
+/* SIGNATURE */
+.signature-section {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.signature-section img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.signature-section div {
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* FOOTER */
+.footer-note {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 11px;
+  font-style: italic;
+  border-top: 1px solid #ccc;
+  padding-top: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===========================
+   PRINT STYLES
+=========================== */
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .main-container {
+    display: none !important;
+  }
+
+  #invoiceContainer {
+    display: block !important;
+  }
+
+  .invoice-page {
+    width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 10mm;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .invoice-page:last-child {
+    page-break-after: auto;
+  }
+}
+
+/* ===========================
+   MOBILE RESPONSIVE (Input UI)
+=========================== */
+@media (max-width: 600px) {
+
+  body { padding: 10px; }
+
+  .section { padding: 14px; }
+
+  /* Hide desktop table, show cards */
+  .table-wrapper { display: none; }
+  .product-card  { display: block; }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (min-width: 601px) {
+  /* Hide cards on desktop */
+  .product-card { display: none !important; }
+}
